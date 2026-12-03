@@ -870,7 +870,9 @@ function fitRole() {
   while (el.scrollWidth > max && fs > 36) { fs -= 2; el.style.fontSize = fs + 'px'; }
   if (el.scrollWidth > max) { el.style.whiteSpace = 'normal'; fs = 44; el.style.fontSize = fs + 'px'; while ((el.scrollWidth > max || el.offsetHeight > fs * 2.3) && fs > 18) { fs -= 2; el.style.fontSize = fs + 'px'; } }
 }
-function reveal() {
+let GUESS = '';
+// Kisten går på klem, og den sidste gåde ligger øverst. Først når den er besvaret, kommer afsløringen.
+function reveal(skipRiddle) {
   const R = rooms[2], C = R.chest;
   S.done = true; busy = true; closeLock(); $('#hint').classList.remove('on'); $('#hud').classList.add('off'); $('#inv').style.display = 'none';
   R.dotsOn = false; R.dots.forEach(d => { d.visible = false; });
@@ -879,9 +881,31 @@ function reveal() {
   if (!body) { body = buildBody(); R.group.add(body); }
   body.visible = false;
   if (!sparks) sparks = makeSparks(C.group);
+  if (skipRiddle) return finishReveal();
   setTimeout(() => {
     Snd.door(); C.inner.visible = true;
-    anim(1.5, t => { C.lid.rotation.x = -1.9 * t; C.glow.intensity = 8 * t; sparks.material.opacity = t; }, null, easeOut);
+    anim(1.1, t => { C.lid.rotation.x = -0.42 * t; C.glow.intensity = 1.6 * t; }, null, easeOut);
+  }, 500);
+  setTimeout(() => {
+    $('#rdQ').textContent = `Gæt ikke min størrelse. Gæt, hvem jeg er – og hvad jeg skal kalde ${W_.dig}, når vi mødes.`;
+    $('#riddle').classList.add('on'); Snd.paper();
+  }, 1900);
+}
+function answerRiddle(giveUp) {
+  const v = $('#rdIn').value.trim().slice(0, 60);
+  if (!v && !giveUp) { const f = $('#rdForm'); f.classList.remove('shake'); void f.offsetWidth; f.classList.add('shake'); Snd.wrong(); $('#rdIn').focus(); return; }
+  GUESS = giveUp ? '' : v;
+  $('#rdIn').blur(); $('#riddle').classList.remove('on'); Snd.press();
+  setTimeout(finishReveal, 450);
+}
+$('#rdForm').addEventListener('submit', e => { e.preventDefault(); answerRiddle(false); });
+$('#rdSkip').addEventListener('click', () => answerRiddle(true));
+function finishReveal() {
+  const R = rooms[2], C = R.chest;
+  const lid0 = C.lid.rotation.x, glow0 = C.glow.intensity;
+  setTimeout(() => {
+    Snd.door(); C.inner.visible = true;
+    anim(1.5, t => { C.lid.rotation.x = lid0 + (-1.9 - lid0) * t; C.glow.intensity = glow0 + (8 - glow0) * t; sparks.material.opacity = t; }, null, easeOut);
   }, 500);
   setTimeout(() => {
     Snd.rise(); body.visible = true;
@@ -898,8 +922,9 @@ function reveal() {
     $('#rvBig').textContent = 'Der kommer en lille ny til familien! 👶';
     if (DUE) { $('#rvDue').hidden = false; $('#rvDue').textContent = '🗓️ Termin: ' + DUE; }
     if (FROM) { $('#rvFrom').hidden = false; $('#rvFrom').innerHTML = 'Kærlig hilsen <b></b> 💛'; $('#rvFrom b').textContent = FROM; }
+    if (GUESS) { $('#rvGuess').hidden = false; $('#rvGuess').innerHTML = `${W_.Du} gættede: <b></b>`; $('#rvGuess b').textContent = '»' + GUESS + '«'; }
     if (PHONE) {
-      const txt = encodeURIComponent('Jeg har lige åbnet kisten i Det låste hus!! 🥹');
+      const txt = encodeURIComponent('Jeg har lige åbnet kisten i Det låste hus!! 🥹' + (GUESS ? ' Mit gæt på gåden var: ' + GUESS : ''));
       const ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
       $('#reply').href = 'sms:' + PHONE + (ios ? '&' : '?') + 'body=' + txt; $('#reply').hidden = false;
     }
@@ -1021,7 +1046,7 @@ function begin(room = 0, straightToEnd = false) {
   if (room === 2) { S.boxOpen = S.hasKey = true; }
   if (room === 0) { cam.yaw = 0; $('#roomTag').innerHTML = `<b>1/3</b> · ${curRoom.name}`; setTimeout(() => { titleCard('Rum 1 af 3', curRoom.name); curRoom.onEnter(); }, 500); }
   else gotoRoom(room, true);
-  if (straightToEnd) setTimeout(() => { rooms[2].lock.done = true; reveal(); }, 1600);
+  if (straightToEnd) setTimeout(() => { rooms[2].lock.done = true; reveal(true); }, 1600);
 }
 $('#start').addEventListener('click', () => begin(0));
 

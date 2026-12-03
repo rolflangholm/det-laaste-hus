@@ -104,6 +104,24 @@ p{margin:0}
 #note .eq svg{width:48px;height:48px}
 #note .close{margin-top:22px;color:#7a5a2c;font-weight:800;font-size:15px;text-decoration:underline;text-underline-offset:4px;padding:8px}
 
+/* Kistens gåde */
+#riddle{position:fixed;z-index:36;inset:0;display:flex;justify-content:center;align-items:flex-start;padding:max(18px,env(safe-area-inset-top)) 18px 18px;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  background:rgba(10,8,6,.62);opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+#riddle.on{opacity:1;visibility:visible}
+#riddle .paper{width:min(100%,360px);margin:auto 0;background:linear-gradient(180deg,#fbf3df,#efe0bd);color:#3a2c1c;border-radius:6px;padding:24px 22px 18px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.6);transform:rotate(-.8deg)}
+#riddle .k{font-weight:800;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#9a7434}
+#riddle .v{font:italic 500 20px/1.45 'Fraunces',Georgia,serif;margin-top:10px}
+#riddle .q{font:700 17px/1.4 'Nunito',sans-serif;margin-top:12px}
+#rdForm{margin-top:14px;display:flex;flex-direction:column;gap:10px}
+#rdForm.shake{animation:shake .35s}
+#rdIn{width:100%;font:700 18px 'Nunito',sans-serif;text-align:center;color:#2a1d0a;background:#fffaf0;border:2px solid #c9a55c;border-radius:14px;padding:13px 12px;outline:none}
+#rdIn:focus{border-color:#8a6420;box-shadow:0 0 0 3px rgba(201,165,92,.35)}
+#rdIn::placeholder{color:#a8946c;font-weight:600}
+#rdSkip{color:#7a5a2c;font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:4px;padding:8px;margin-top:2px}
+.guess{margin-top:8px;color:var(--muted);font-size:15px}
+.guess b{color:var(--cream)}
+@media (max-height:620px){#riddle .v{font-size:17px}#riddle .q{font-size:15px}#riddle .paper{padding:18px 18px 12px}}
+
 /* Intro */
 #intro{position:fixed;z-index:50;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;
   background:radial-gradient(120% 80% at 50% 30%,rgba(29,26,23,.55),rgba(15,12,10,.94));transition:opacity .8s,visibility .8s}
@@ -164,10 +182,22 @@ body.nogl #nogl{display:flex}
 
 <div id="note"><div class="paper"><div class="txt" id="noteTxt"></div><button class="close" id="noteClose">Læg sedlen tilbage</button></div></div>
 
+<div id="riddle"><div class="paper">
+  <p class="k">Øverst i kisten ligger en seddel</p>
+  <p class="v">Først var jeg et sesamfrø.<br>Så et blåbær. Så en bønne.<br>Snart er jeg et æble, så en appelsin – og til sidst en melon.</p>
+  <p class="q" id="rdQ"></p>
+  <form id="rdForm" autocomplete="off">
+    <input id="rdIn" type="text" maxlength="60" placeholder="Skriv dit svar" aria-label="Dit svar" enterkeyhint="done" autocapitalize="sentences">
+    <button class="btn" type="submit">Åbn kisten helt →</button>
+  </form>
+  <button id="rdSkip" type="button">Jeg ved det ikke – vis mig det</button>
+</div></div>
+
 <div class="sheet" id="reveal"><div class="in">
   <p class="pre" id="rvPre">Du bliver</p>
   <p id="rvRole">…</p>
   <p class="big" id="rvBig">Der kommer en lille ny til familien!</p>
+  <p class="guess" id="rvGuess" hidden></p>
   <span class="pill" id="rvDue" hidden></span>
   <p class="from" id="rvFrom" hidden></p>
   <div class="actions">
@@ -195,6 +225,6 @@ body.nogl #nogl{display:flex}
 </div></div>
 
 <canvas id="fx" aria-hidden="true"></canvas>
-<script type="module" src="game.js"></script>
+<script type="module" src="game.js?v=2"></script>
 </body>
 </html>
