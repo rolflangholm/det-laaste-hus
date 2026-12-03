@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#1d1a17">
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Det låste hus 🔑</title>
+<meta name="description" content="Tre rum. Tre gåder. Én gammel kiste. Kan du finde vej gennem huset?">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Det låste hus 🔑">
+<meta property="og:description" content="Tre rum. Tre gåder. Én gammel kiste. Kan du finde vej gennem huset?">
+<meta property="og:image" content="https://rolflangholm.github.io/det-laaste-hus/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231d1a17'/%3E%3Ccircle cx='38' cy='50' r='16' fill='none' stroke='%23d9b25a' stroke-width='9'/%3E%3Cpath d='M54 50h30M72 50v14M82 50v10' stroke='%23d9b25a' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1d1a17;--cream:#fbf3e3;--brass:#d9b25a;--brass2:#b98a35;--muted:#cdbfa8;--line:rgba(255,255,255,.16);--panel:rgba(32,27,23,.92);--mint:#a9d6b8}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--cream);
+  font-family:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;overscroll-behavior:none;
+  -webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:700;margin:0;line-height:1.1}
+p{margin:0}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
+#fade{position:fixed;inset:0;background:#0c0a08;opacity:0;pointer-events:none;transition:opacity .55s ease;z-index:40}
+#fade.on{opacity:1;pointer-events:auto}
+
+/* HUD */
+#hud{position:fixed;z-index:20;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top) + 10px) 12px 0;display:flex;align-items:center;gap:8px;pointer-events:none;transition:opacity .5s}
+#hud::before{content:'';position:absolute;left:0;right:0;top:0;height:96px;background:linear-gradient(180deg,rgba(12,10,8,.55),rgba(12,10,8,0));z-index:-1;pointer-events:none}
+#hud.off{opacity:0}
+#hud.off *{pointer-events:none!important}
+#roomTag{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:800;font-size:14px;letter-spacing:.04em;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+#roomTag b{color:var(--brass)}
+.rb{pointer-events:auto;height:44px;min-width:44px;padding:0 14px;border-radius:22px;background:var(--panel);border:1px solid var(--line);display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:800;font-size:15px;box-shadow:0 4px 16px rgba(0,0,0,.35)}
+.rb svg{width:20px;height:20px}
+.rb:active{transform:scale(.95)}
+
+#inv{position:fixed;z-index:20;left:12px;bottom:calc(env(safe-area-inset-bottom) + 12px);display:flex;gap:8px}
+#inv button{width:52px;height:52px;border-radius:16px;background:var(--panel);border:1px solid rgba(217,178,90,.6);font-size:26px;box-shadow:0 4px 16px rgba(0,0,0,.4);animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(0)}to{transform:none}}
+
+#back{position:fixed;z-index:22;left:50%;bottom:calc(env(safe-area-inset-bottom) + 14px);transform:translateX(-50%);display:none}
+#back.on{display:inline-flex}
+
+#toast{position:fixed;z-index:35;left:50%;bottom:calc(env(safe-area-inset-bottom) + 76px);transform:translate(-50%,20px);max-width:min(88vw,420px);
+  background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px 18px;font-size:16px;line-height:1.4;text-align:center;
+  opacity:0;pointer-events:none;transition:opacity .35s,transform .35s;box-shadow:0 8px 30px rgba(0,0,0,.45)}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#toast.up{bottom:auto;top:calc(env(safe-area-inset-top) + 66px)}
+
+#titleCard{position:fixed;z-index:30;left:0;right:0;top:28%;text-align:center;pointer-events:none;opacity:0;transition:opacity .8s;text-shadow:0 2px 18px rgba(0,0,0,.8)}
+#titleCard.on{opacity:1}
+#titleCard .k{font-weight:800;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--brass)}
+#titleCard h2{font-size:clamp(38px,11vw,56px);margin-top:6px}
+
+/* Bundpaneler */
+.sheet{position:fixed;z-index:32;left:0;right:0;bottom:0;padding:0 10px calc(env(safe-area-inset-bottom) + 10px);transform:translateY(110%);transition:transform .45s cubic-bezier(.2,.9,.25,1)}
+.sheet.on{transform:none}
+.sheet .in{max-width:440px;margin:0 auto;background:var(--panel);border:1px solid rgba(217,178,90,.4);border-radius:24px;padding:16px 16px 14px;text-align:center;
+  box-shadow:0 -8px 40px rgba(0,0,0,.5);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.sh-title{font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--brass)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 26px;min-height:52px;border-radius:999px;font-weight:800;font-size:17px;color:#2a1d0a;
+  background:linear-gradient(180deg,#f3d58f,#d9b25a);box-shadow:0 8px 26px rgba(217,178,90,.3),inset 0 1px 0 rgba(255,255,255,.6);text-decoration:none;transition:transform .15s}
+.btn:active{transform:scale(.96)}
+.btn.ghost{background:rgba(255,255,255,.08);color:var(--cream);box-shadow:none;border:1px solid var(--line);font-size:15px;padding:11px 20px;min-height:46px}
+.linkbtn{color:var(--brass);font-weight:700;font-size:15px;text-decoration:underline;text-underline-offset:4px;padding:10px}
+
+/* Kodelås */
+.wheels{display:flex;justify-content:center;gap:14px;margin:12px 0 12px}
+.wheel{display:flex;flex-direction:column;align-items:center;gap:6px}
+.wheel .sym{width:40px;height:40px}
+.wheel .sym svg{width:100%;height:100%;display:block}
+.wheel button{width:68px;height:46px;border-radius:14px;background:rgba(255,255,255,.09);border:1px solid var(--line);display:grid;place-items:center}
+.wheel button:active{background:rgba(217,178,90,.35)}
+.wheel button svg{width:22px;height:22px}
+.wheel .dig{width:68px;height:64px;border-radius:14px;background:linear-gradient(180deg,#f7ecd3,#e6d3a8);color:#2a1d0a;font:700 40px/64px 'Fraunces',Georgia,serif;
+  box-shadow:inset 0 3px 8px rgba(0,0,0,.25);transition:background .3s}
+#lock.ok .dig{background:linear-gradient(180deg,#d6f1dc,#a9d6b8)}
+#lock.shake .wheels{animation:shake .35s}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+/* Hint */
+#hintText{font-size:17px;line-height:1.5;margin:10px 4px 14px}
+#hint .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+
+/* Seddel */
+#note{position:fixed;z-index:34;inset:0;display:grid;place-items:center;padding:24px;background:rgba(10,8,6,.6);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+#note.on{opacity:1;visibility:visible}
+#note .paper{width:min(84vw,340px);background:linear-gradient(180deg,#fbf3df,#efe0bd);color:#3a2c1c;border-radius:6px;padding:34px 26px 26px;text-align:center;
+  box-shadow:0 20px 60px rgba(0,0,0,.6);transform:rotate(-1.5deg)}
+#note .txt{font:italic 500 25px/1.4 'Fraunces',Georgia,serif}
+#note .txt svg{height:44px;width:auto;vertical-align:middle}
+#note .eq{display:flex;align-items:center;justify-content:center;gap:12px;font:700 44px 'Nunito',sans-serif;font-style:normal}
+#note .eq svg{width:48px;height:48px}
+#note .close{margin-top:22px;color:#7a5a2c;font-weight:800;font-size:15px;text-decoration:underline;text-underline-offset:4px;padding:8px}
+
+/* Intro */
+#intro{position:fixed;z-index:50;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;
+  background:radial-gradient(120% 80% at 50% 30%,rgba(29,26,23,.55),rgba(15,12,10,.94));transition:opacity .8s,visibility .8s}
+#intro.off{opacity:0;visibility:hidden}
+#intro .wrap{max-width:400px}
+#intro .key{width:92px;height:92px;margin:0 auto 10px;display:block;filter:drop-shadow(0 6px 18px rgba(217,178,90,.45));animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px) rotate(-4deg)}}
+.kicker{font-weight:800;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--brass)}
+.title-xl{font-size:clamp(42px,12.5vw,62px);margin:8px 0 14px;background:linear-gradient(180deg,#fff6e5,#eccb85 70%,#c99a45);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:18px;line-height:1.5;color:#efe5d2;max-width:330px;margin:0 auto}
+.small{font-size:14px;color:var(--muted);margin-top:16px}
+#intro .btn{margin-top:26px;font-size:18px;padding:17px 34px}
+#loading{font-size:14px;color:var(--muted);margin-top:26px;min-height:56px;display:grid;place-items:center}
+
+/* Afsløring */
+#reveal .in{max-height:58vh;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:18px 18px 16px}
+#reveal .pre{font-size:17px;font-weight:700;color:var(--muted)}
+#rvRole{font-family:'Fraunces',Georgia,serif;font-weight:700;line-height:1.05;margin-top:2px;text-transform:uppercase;letter-spacing:.02em;font-size:52px;
+  background:linear-gradient(180deg,#fff6e5,#eccb85 60%,#c99a45);-webkit-background-clip:text;background-clip:text;color:transparent;text-wrap:balance;overflow-wrap:anywhere}
+#reveal .big{font-family:'Fraunces',Georgia,serif;font-size:20px;line-height:1.25;margin-top:10px}
+.pill{display:inline-block;margin-top:10px;padding:7px 15px;border-radius:999px;background:rgba(169,214,184,.14);border:1px solid rgba(169,214,184,.5);color:var(--mint);font-weight:800;font-size:15px}
+.from{margin-top:10px;color:#efe5d2;font-size:16px}
+.from b{color:var(--brass)}
+.actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin-top:14px}
+[hidden]{display:none!important}
+
+#nogl{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;padding:28px;text-align:center;background:var(--bg)}
+body.nogl #nogl{display:flex}
+@media (max-height:620px){.wheel .dig{height:52px;line-height:52px;font-size:34px}.wheel button{height:40px}.wheel .sym{width:32px;height:32px}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-label="Spillet"></canvas>
+<div id="fade"></div>
+
+<header id="hud" class="off">
+  <div id="roomTag"></div>
+  <button class="rb" id="hintBtn" aria-label="Få et hint">💡 Hint</button>
+  <button class="rb" id="mute" aria-label="Slå lyd fra"></button>
+</header>
+<div id="inv"></div>
+<button class="rb" id="back">← Tilbage</button>
+<div id="toast" role="status"></div>
+<div id="titleCard"><p class="k" id="tcK"></p><h2 id="tcT"></h2></div>
+
+<div class="sheet" id="lock"><div class="in">
+  <p class="sh-title" id="lockTitle">Kodelås</p>
+  <div class="wheels" id="wheels"></div>
+  <button class="btn ghost" id="lockClose">← Tilbage</button>
+</div></div>
+
+<div class="sheet" id="hint"><div class="in">
+  <p class="sh-title" id="hintTitle">Hint</p>
+  <p id="hintText"></p>
+  <div class="row"><button class="btn ghost" id="hintMore">Et hint mere</button><button class="btn" id="hintClose">Okay</button></div>
+</div></div>
+
+<div id="note"><div class="paper"><div class="txt" id="noteTxt"></div><button class="close" id="noteClose">Læg sedlen tilbage</button></div></div>
+
+<div class="sheet" id="reveal"><div class="in">
+  <p class="pre" id="rvPre">Du bliver</p>
+  <p id="rvRole">…</p>
+  <p class="big" id="rvBig">Der kommer en lille ny til familien!</p>
+  <span class="pill" id="rvDue" hidden></span>
+  <p class="from" id="rvFrom" hidden></p>
+  <div class="actions">
+    <a class="btn" id="reply" hidden>💬 Send os din reaktion</a>
+    <button class="btn ghost" id="moreConfetti">🎉 Mere konfetti</button>
+    <button class="linkbtn" id="replay">Spil igen</button>
+  </div>
+</div></div>
+
+<section id="intro">
+  <div class="wrap">
+    <svg class="key" viewBox="0 0 100 100" aria-hidden="true"><circle cx="34" cy="50" r="17" fill="none" stroke="#d9b25a" stroke-width="9"/><path d="M51 50h36M74 50v15M86 50v11" stroke="#d9b25a" stroke-width="9" stroke-linecap="round" fill="none"/></svg>
+    <p class="kicker" id="hello">Hej</p>
+    <h1 class="title-xl">Det låste hus</h1>
+    <p class="lead" id="introText"></p>
+    <div id="loading">Huset gøres klar …</div>
+    <button class="btn" id="start" hidden>Gå indenfor →</button>
+    <p class="small">🔊 Skru gerne op for lyden · ca. 5 minutter</p>
+  </div>
+</section>
+
+<div id="nogl"><div>
+  <h2>Huset kan ikke vises her</h2>
+  <p class="lead" style="margin-top:12px">Din browser kan desværre ikke vise 3D. Prøv at åbne linket i Safari eller Chrome.</p>
+</div></div>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+<script type="module" src="game.js"></script>
+</body>
+</html>

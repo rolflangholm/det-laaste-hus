@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Det låste hus · Lav links</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--night:#0b1026;--panel:#16143a;--panel2:#1f1b4d;--gold:#f6d38b;--gold2:#e9b45a;--cream:#fff6e5;--mint:#9fe3c9;--muted:#b3afdf;--line:rgba(255,255,255,.14);--bad:#ffb59a}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(120% 60% at 50% 0%,#231c55,#0b1026 70%) fixed;color:var(--cream);font-family:'Nunito',system-ui,sans-serif;font-size:16px;line-height:1.45}
+main{max-width:920px;margin:0 auto;padding:28px 16px 80px}
+h1,h2{font-family:'Fraunces',Georgia,serif;margin:0}
+h1{font-size:clamp(28px,6vw,40px);color:var(--gold)}
+h2{font-size:21px;margin-bottom:12px}
+.sub{color:var(--muted);margin:8px 0 0;max-width:640px}
+.panel{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:20px;padding:20px;margin-top:22px}
+label{display:block;font-weight:700;font-size:14px;color:var(--muted);margin-bottom:6px}
+input[type=text],input[type=tel],input[type=url]{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:var(--cream);font:inherit;font-size:16px}
+input:focus{outline:2px solid var(--gold);outline-offset:1px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.help{font-size:13px;color:var(--muted);margin-top:5px}
+.row{display:grid;grid-template-columns:1.2fr 1.2fr auto auto;gap:10px;align-items:end;padding:12px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.chk{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--cream);font-weight:700;white-space:nowrap;padding-bottom:12px;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--gold)}
+button,.btn{font:inherit;font-weight:800;cursor:pointer;border:0;border-radius:999px;padding:11px 18px;color:#2a1d0a;background:linear-gradient(180deg,#ffe4a8,#f2c36b);text-decoration:none;display:inline-flex;align-items:center;gap:6px;justify-content:center}
+button.ghost,.btn.ghost{background:rgba(255,255,255,.08);color:var(--cream);border:1px solid var(--line)}
+button.x{background:none;color:var(--muted);padding:10px;font-size:20px;line-height:1;margin-bottom:4px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px;text-align:center}
+.card h3{font-family:'Fraunces',Georgia,serif;font-size:22px;margin:0}
+.card .role{color:var(--mint);font-weight:800;font-size:14px;margin-top:2px}
+.qr{background:#fff;border-radius:14px;padding:10px;margin:14px auto 12px;width:200px;height:200px}
+.qr svg{width:100%;height:100%;display:block}
+.link{font-size:12px;color:var(--muted);word-break:break-all;background:rgba(0,0,0,.25);border-radius:10px;padding:8px;text-align:left;max-height:58px;overflow:hidden}
+.card .bar{justify-content:center;gap:8px}
+.card .bar button,.card .bar a{padding:9px 13px;font-size:14px}
+.msg{margin-top:12px;text-align:left;font-size:13px;color:var(--muted)}
+.msg textarea{width:100%;margin-top:4px;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:var(--cream);font:inherit;font-size:13px;padding:8px;resize:vertical;min-height:62px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--mint);color:#0b2a20;font-weight:800;padding:12px 20px;border-radius:999px;transition:transform .35s;z-index:9}
+.toast.on{transform:translateX(-50%)}
+.warn{color:var(--bad);font-size:13px;margin-top:6px}
+.tip{font-size:14px;color:var(--muted);margin-top:10px}
+.tip b{color:var(--cream)}
+@media (max-width:620px){.row{grid-template-columns:1fr 1fr}.row .chk{padding-bottom:0}.row .x{justify-self:end}}
+@media print{
+  body{background:#fff;color:#000}
+  main{padding:0}
+  .noprint,.panel.form,header{display:none!important}
+  .panel{border:0;padding:0;margin:0;background:none}
+  .cards{grid-template-columns:1fr 1fr;gap:28px}
+  .card{background:#fff;border:1.5px dashed #999;color:#000;break-inside:avoid;padding:22px}
+  .card .role,.link,.card .bar,.msg{display:none!important}
+  .card h3{color:#000}
+  .card .print-note{display:block!important;color:#333;font-size:13px;margin-top:4px}
+}
+.print-note{display:none}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>🔑 Det låste hus – lav links</h1>
+    <p class="sub">Udfyld hvem der skal have en besked og hvilken rolle de får. Hver person får sit eget link og QR-kode. Rollen er gemt i koden i linket – den kan ikke ses, før de har spillet hele vejen igennem.</p>
+  </header>
+
+  <section class="panel form">
+    <h2>1 · Fælles oplysninger</h2>
+    <div class="g2">
+      <div><label for="from">Fra (vises til sidst)</label><input type="text" id="from" placeholder="fx Anna & Jonas" maxlength="60"></div>
+      <div><label for="due">Termin (valgfri)</label><input type="text" id="due" placeholder="fx juni 2027" maxlength="40"></div>
+      <div><label for="phone">Dit mobilnummer til svar (valgfri)</label><input type="tel" id="phone" placeholder="fx +45 12 34 56 78" maxlength="20"><p class="help">Giver en "Send os din reaktion"-knap til sidst, som åbner en SMS til dig.</p></div>
+    </div>
+    <div style="margin-top:14px"><label for="base">Spillets adresse</label><input type="url" id="base"><p class="help">Udfyldes automatisk. Ret kun, hvis spillet ligger et andet sted.</p><p class="warn" id="baseWarn" hidden>OBS: Dette er en lokal adresse – linkene virker kun på denne computer. Brug den offentlige adresse, før du sender dem.</p></div>
+  </section>
+
+  <section class="panel form">
+    <h2>2 · Modtagere</h2>
+    <datalist id="roles">
+      <option>Moster</option><option>Faster</option><option>Morbror</option><option>Farbror</option>
+      <option>Mormor</option><option>Morfar</option><option>Farmor</option><option>Farfar</option>
+      <option>Mormor & Morfar</option><option>Farmor & Farfar</option>
+      <option>Oldemor</option><option>Oldefar</option><option>Oldeforældre</option>
+      <option>Storebror</option><option>Storesøster</option><option>Storesøskende</option>
+      <option>Tante</option><option>Onkel</option><option>Fætter</option><option>Kusine</option>
+      <option>Gudmor</option><option>Gudfar</option><option>Bedsteforældre</option>
+    </datalist>
+    <div id="rows"></div>
+    <div class="bar">
+      <button class="ghost" id="add" type="button">＋ Tilføj person</button>
+      <button id="make" type="button">🔑 Lav links og QR-koder</button>
+    </div>
+    <p class="tip"><b>Rolle</b> vises stort som "Du bliver MOSTER". Sæt flueben i <b>Flere personer</b> for fx dine forældre – så står der "I bliver MORMOR & MORFAR". Lader du rollen stå tom, afslører spillet bare: "Vi venter en baby!"</p>
+  </section>
+
+  <section class="panel" id="out" hidden>
+    <h2>3 · Send dem afsted</h2>
+    <p class="tip noprint">Tryk <b>Del</b> på mobilen for at sende via SMS/Messenger, eller <b>Kopiér</b> linket. QR-koderne kan printes og lægges i et kort eller en kuvert. <b>Prøv</b> selv linket først – men husk, at din telefon så har set beskeden.</p>
+    <div class="bar noprint">
+      <button class="ghost" id="print" type="button">🖨️ Print QR-koder</button>
+      <button class="ghost" id="copyAll" type="button">📋 Kopiér alle links</button>
+    </div>
+    <div class="cards" id="cards"></div>
+  </section>
+</main>
+<div class="toast" id="toast"></div>
+
+<script src="qrcode.js"></script>
+<script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s);
+const LS = 'laastehus:lav';
+const save = o => { try { localStorage.setItem(LS, JSON.stringify(o)); } catch (e) {} };
+const load = () => { try { return JSON.parse(localStorage.getItem(LS) || 'null'); } catch (e) { return null; } };
+const toast = t => { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove('on'), 1800); };
+
+const defaultBase = new URL('./', location.href).href.replace(/index\.html$/, '');
+function enc(o) {
+  const bytes = new TextEncoder().encode(JSON.stringify(o));
+  let bin = ''; bytes.forEach(b => bin += String.fromCharCode(b));
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+function addRow(p = {}) {
+  const r = document.createElement('div'); r.className = 'row';
+  r.innerHTML = `
+    <div><label>Navn</label><input type="text" class="n" maxlength="40" placeholder="fx Mette"></div>
+    <div><label>Rolle</label><input type="text" class="r" maxlength="40" list="roles" placeholder="fx Moster"></div>
+    <label class="chk"><input type="checkbox" class="m"> Flere personer</label>
+    <button class="x" type="button" aria-label="Fjern">✕</button>`;
+  r.querySelector('.n').value = p.n || '';
+  r.querySelector('.r').value = p.r || '';
+  r.querySelector('.m').checked = !!p.m;
+  r.querySelector('.x').onclick = () => { r.remove(); persist(); };
+  r.querySelector('.r').addEventListener('input', e => {
+    // foreslå "Flere personer" ved fx "Mormor & Morfar"
+    if (/&| og |forældre|søskende/i.test(e.target.value)) r.querySelector('.m').checked = true;
+  });
+  r.addEventListener('input', persist);
+  $('#rows').appendChild(r);
+}
+function people() {
+  return [...document.querySelectorAll('.row')].map(r => ({
+    n: r.querySelector('.n').value.trim(), r: r.querySelector('.r').value.trim(), m: r.querySelector('.m').checked
+  })).filter(p => p.n || p.r);
+}
+function common() {
+  return { f: $('#from').value.trim(), t: $('#due').value.trim(), p: $('#phone').value.replace(/[^\d+]/g, ''), base: $('#base').value.trim() || defaultBase };
+}
+function persist() { save({ ...common(), people: people() }); }
+
+function checkBase() {
+  const b = $('#base').value;
+  $('#baseWarn').hidden = !/^(https?:\/\/)?(localhost|127\.|\[::1\]|0\.0\.0\.0)|^file:/.test(b);
+}
+
+function qrSvg(text) {
+  const q = qrcode(0, 'M'); q.addData(text); q.make();
+  const n = q.getModuleCount(); let d = '';
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (q.isDark(y, x)) d += `M${x} ${y}h1v1h-1z`;
+  return { svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 ${n + 4} ${n + 4}" shape-rendering="crispEdges"><rect x="-2" y="-2" width="${n + 4}" height="${n + 4}" fill="#fff"/><path d="${d}" fill="#0b1026"/></svg>`, q, n };
+}
+function qrPng(q, n, name) {
+  const cell = 12, pad = 4 * cell, size = n * cell + pad * 2, foot = 90;
+  const c = document.createElement('canvas'); c.width = size; c.height = size + foot;
+  const x = c.getContext('2d');
+  x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+  x.fillStyle = '#0b1026';
+  for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (q.isDark(r, k)) x.fillRect(pad + k * cell, pad + r * cell, cell, cell);
+  x.textAlign = 'center'; x.fillStyle = '#1a1747';
+  x.font = "700 34px Fraunces, Georgia, serif"; x.fillText(name ? 'Til ' + name + ' 🔑' : 'Det låste hus 🔑', c.width / 2, size + 30);
+  x.font = "600 22px Nunito, sans-serif"; x.fillStyle = '#555'; x.fillText('Scan – og find vej ind i huset', c.width / 2, size + 66);
+  return c.toDataURL('image/png');
+}
+
+function make() {
+  const c = common(), list = people();
+  if (!list.length) { toast('Tilføj mindst én person'); return; }
+  persist();
+  const base = c.base.split('#')[0];
+  const out = $('#cards'); out.innerHTML = '';
+  const all = [];
+  list.forEach(p => {
+    const data = { n: p.n };
+    if (p.r) data.r = p.r;
+    if (p.m) data.m = 1;
+    if (c.f) data.f = c.f;
+    if (c.t) data.t = c.t;
+    if (c.p) data.p = c.p;
+    const url = base + '#d=' + enc(data);
+    all.push((p.n || 'Uden navn') + ': ' + url);
+    const { svg, q, n } = qrSvg(url);
+    const msg = (p.n ? 'Hej ' + p.n + '! ' : '') + 'Der står et låst hus og venter på ' + (p.m ? 'jer' : 'dig') + ' 🔑 Tre rum, tre gåder – og en kiste på loftet. Kan ' + (p.m ? 'I' : 'du') + ' få den op? Skru op for lyden:\n' + url;
+    const card = document.createElement('div'); card.className = 'card';
+    card.innerHTML = `<h3></h3><div class="role"></div><p class="print-note">Scan koden – tre rum, tre gåder 🔑</p><div class="qr">${svg}</div>
+      <div class="link"></div>
+      <div class="bar">
+        <button class="ghost cp" type="button">Kopiér</button>
+        <button class="sh" type="button">Del</button>
+        <button class="ghost dl" type="button">Gem QR</button>
+        <a class="btn ghost" target="_blank" rel="noopener">Prøv</a>
+      </div>
+      <div class="msg">Forslag til besked:<textarea readonly></textarea></div>`;
+    card.querySelector('h3').textContent = p.n ? 'Til ' + p.n : 'Uden navn';
+    card.querySelector('.role').textContent = p.r ? (p.m ? 'I bliver ' : 'Du bliver ') + p.r : 'Afslører: Vi venter en baby!';
+    card.querySelector('.link').textContent = url;
+    card.querySelector('textarea').value = msg;
+    card.querySelector('a').href = url;
+    card.querySelector('.cp').onclick = () => copy(url);
+    card.querySelector('.sh').onclick = async () => {
+      if (navigator.share) { try { await navigator.share({ title: 'Det låste hus 🔑', text: msg.replace('\n' + url, ''), url }); } catch (e) {} }
+      else copy(msg, 'Besked + link kopieret');
+    };
+    card.querySelector('.dl').onclick = () => {
+      const a = document.createElement('a'); a.href = qrPng(q, n, p.n); a.download = 'det-laaste-hus-' + (p.n || 'qr').toLowerCase().replace(/[^a-zæøå0-9]+/g, '-') + '.png';
+      document.body.appendChild(a); a.click(); a.remove();
+    };
+    out.appendChild(card);
+  });
+  $('#copyAll').onclick = () => copy(all.join('\n\n'), 'Alle links kopieret');
+  $('#out').hidden = false;
+  $('#out').scrollIntoView({ behavior: 'smooth' });
+}
+async function copy(t, label = 'Link kopieret') {
+  try { await navigator.clipboard.writeText(t); toast(label); }
+  catch (e) {
+    const ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); toast(label); } catch (_) { toast('Kunne ikke kopiere'); }
+    ta.remove();
+  }
+}
+
+const st = load();
+$('#from').value = st?.f || '';
+$('#due').value = st?.t || '';
+$('#phone').value = st?.p || '';
+$('#base').value = (st?.base && !/localhost|127\.0\.0\.1/.test(st.base)) ? st.base : defaultBase;
+(st?.people?.length ? st.people : [{}, {}, {}]).forEach(addRow);
+['#from', '#due', '#phone', '#base'].forEach(s => $(s).addEventListener('input', () => { persist(); checkBase(); }));
+checkBase();
+$('#add').onclick = () => { addRow(); persist(); };
+$('#make').onclick = make;
+$('#print').onclick = () => window.print();
+})();
+</script>
+</body>
+</html>
